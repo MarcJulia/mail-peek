@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mail Peek options</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="options">
+  <h1>Mail Peek</h1>
+
+  <section>
+    <h2>Checking</h2>
+    <label>Check every
+      <select name="pollMinutes">
+        <option value="0.5">30 seconds</option>
+        <option value="1">1 minute</option>
+        <option value="2">2 minutes</option>
+        <option value="5">5 minutes</option>
+        <option value="10">10 minutes</option>
+        <option value="30">30 minutes</option>
+      </select>
+    </label>
+    <label>Count mail in
+      <select name="labelPreset">
+        <option value="">Inbox</option>
+        <option value="^iim">Priority inbox (important in inbox)</option>
+        <option value="important">Important</option>
+        <option value="custom">A label…</option>
+      </select>
+      <input name="customLabel" placeholder="label name" hidden>
+    </label>
+    <label>Look for up to
+      <input name="maxAccounts" type="number" min="1" max="10" style="width:4em"> signed-in accounts
+    </label>
+  </section>
+
+  <section>
+    <h2>Notifications</h2>
+    <label class="check"><input type="checkbox" name="notify"> Show a desktop notification for new mail</label>
+    <label class="check"><input type="checkbox" name="sound"> Play a chime</label>
+    <label>Badge colour <input type="color" name="badgeColor"></label>
+    <button id="test" type="button" class="secondary">Send a test notification</button>
+  </section>
+
+  <section>
+    <h2>Reading and actions</h2>
+    <p class="hint">
+      Unread counts and notifications work with nothing but your Gmail session.
+      To read mail inside the popup and archive, delete, mark as read or report spam from it,
+      connect each account to the Gmail API. That needs your own Google OAuth client ID
+      (see the README for the 5-minute setup).
+    </p>
+    <label>OAuth client ID <input name="clientId" class="wide" placeholder="xxxxxxxx.apps.googleusercontent.com"></label>
+    <label>OAuth client secret
+      <input name="clientSecret" type="password" class="wide" placeholder="GOCSPX-…" autocomplete="off">
+      <span class="hint">Recommended. With it, accounts stay connected until you disconnect them; without it, Google drops them every few days.</span>
+    </label>
+    <label>Authorized redirect URI to register
+      <span class="copy-row"><code id="redirect"></code><button id="copy" type="button" class="secondary">Copy</button></span>
+    </label>
+    <label class="check"><input type="checkbox" name="previewInPopup"> Open mail in the popup instead of a Gmail tab</label>
+    <label class="check"><input type="checkbox" name="markReadOnPreview"> Mark mail as read when previewed</label>
+    <h3>Accounts</h3>
+    <p class="hint">Drag the rows or use ↑ ↓ to set the order accounts appear in the popup.</p>
+    <div id="accounts"></div>
+    <p class="hint">Missing an account? Connect it directly; it will then be read through the Gmail API.</p>
+    <button id="connect-other" type="button" class="secondary">Connect another account…</button>
+    <h3>Troubleshooting</h3>
+    <button id="probe" type="button" class="secondary">Show what each Gmail slot returns</button>
+    <pre id="probe-out" class="hint"></pre>
+  </section>
+
+  <p id="saved" class="hint" aria-live="polite"></p>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
